@@ -1,0 +1,40 @@
+/* Custom styles that go beyond Tailwind utilities */
+
+.hero {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle geometric pattern for an Islamic-inspired feel */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(251, 191, 36, 0.15) 1px, transparent 0);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(6, 78, 59, 0.18);
+}
+
+/* Smooth scrolling for in-page anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+.error {
+  font-size: 0.875rem;
+}
+
+input.invalid,
+textarea.invalid {
+  border-color: #dc2626;
+}

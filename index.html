@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Islamic Learning | Airahonline</title>
+  <meta name="description" content="Learn the Quran, Islamic studies and Arabic online with qualified teachers." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-emerald-50 text-slate-800 antialiased">
+
+  <!-- Navigation -->
+  <header class="bg-emerald-900 text-white sticky top-0 z-50 shadow-lg">
+    <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#home" class="text-xl font-bold tracking-wide">Airah<span class="text-amber-400">Online</span></a>
+      <button id="menu-toggle" class="md:hidden text-2xl focus:outline-none" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <ul id="menu" class="hidden md:flex gap-6 font-medium">
+        <li><a href="#home" class="hover:text-amber-400">Home</a></li>
+        <li><a href="#courses" class="hover:text-amber-400">Courses</a></li>
+        <li><a href="#prayer" class="hover:text-amber-400">Prayer Times</a></li>
+        <li><a href="#verse" class="hover:text-amber-400">Verse of the Day</a></li>
+        <li><a href="#contact" class="hover:text-amber-400">Contact</a></li>
+      </ul>
+    </nav>
+    <ul id="mobile-menu" class="hidden md:hidden flex-col gap-3 px-4 pb-4 font-medium">
+      <li><a href="#home" class="block py-2 hover:text-amber-400">Home</a></li>
+      <li><a href="#courses" class="block py-2 hover:text-amber-400">Courses</a></li>
+      <li><a href="#prayer" class="block py-2 hover:text-amber-400">Prayer Times</a></li>
+      <li><a href="#verse" class="block py-2 hover:text-amber-400">Verse of the Day</a></li>
+      <li><a href="#contact" class="block py-2 hover:text-amber-400">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero text-white">
+    <div class="max-w-4xl mx-auto px-4 py-24 text-center">
+      <p class="uppercase tracking-widest text-amber-300 mb-4">Learn Anytime, Anywhere</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">Online Islamic Education<br />for the Whole Family</h1>
+      <p class="text-lg md:text-xl text-emerald-100 mb-10">Live classes with qualified teachers covering Quran recitation, Tajweed, Arabic and Islamic studies.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#courses" class="bg-amber-400 hover:bg-amber-300 text-emerald-900 font-semibold px-8 py-3 rounded-full transition">Explore Courses</a>
+        <a href="#contact" class="border-2 border-white hover:bg-white hover:text-emerald-900 font-semibold px-8 py-3 rounded-full transition">Book a Free Trial</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses" class="max-w-6xl mx-auto px-4 py-20">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-900 mb-3">Our Courses</h2>
+    <p class="text-center text-slate-600 mb-12">Structured programs for every age and level.</p>
+    <div class="grid gap-8 md:grid-cols-3">
+      <article class="card bg-white rounded-2xl p-8 shadow-md">
+        <div class="text-4xl mb-4">&#128214;</div>
+        <h3 class="text-xl font-semibold mb-2">Quran Recitation &amp; Tajweed</h3>
+        <p class="text-slate-600">Learn correct pronunciation and rules of recitation step by step with one-to-one guidance.</p>
+      </article>
+      <article class="card bg-white rounded-2xl p-8 shadow-md">
+        <div class="text-4xl mb-4">&#127760;</div>
+        <h3 class="text-xl font-semibold mb-2">Arabic Language</h3>
+        <p class="text-slate-600">From the alphabet to understanding the Quran directly, with interactive lessons.</p>
+      </article>
+      <article class="card bg-white rounded-2xl p-8 shadow-md">
+        <div class="text-4xl mb-4">&#128161;</div>
+        <h3 class="text-xl font-semibold mb-2">Islamic Studies</h3>
+        <p class="text-slate-600">Seerah, Fiqh, Aqidah and Hadith taught in a clear and engaging way for all ages.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Prayer Times -->
+  <section id="prayer" class="bg-white py-20">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-emerald-900 mb-3">Today's Prayer Times</h2>
+      <p class="text-slate-600 mb-10">Estimated times for the selected city (demo calculation).</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <label for="city" class="font-medium">City:</label>
+        <select id="city" class="border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="0">Makkah</option>
+          <option value="1">Cairo</option>
+          <option value="2">Istanbul</option>
+          <option value="3">Karachi</option>
+          <option value="4">London</option>
+        </select>
+      </div>
+      <div id="prayer-grid" class="grid grid-cols-2 md:grid-cols-5 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Verse of the Day -->
+  <section id="verse" class="py-20">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-emerald-900 mb-10">Verse of the Day</h2>
+      <blockquote class="bg-white rounded-2xl shadow-md p-10">
+        <p id="verse-arabic" class="text-3xl text-emerald-900 mb-6 leading-loose" dir="rtl"></p>
+        <p id="verse-translation" class="text-lg text-slate-700 italic mb-4"></p>
+        <cite id="verse-ref" class="text-amber-600 font-semibold not-italic"></cite>
+      </blockquote>
+      <button id="next-verse" class="mt-8 bg-emerald-700 hover:bg-emerald-600 text-white px-6 py-2 rounded-full transition">Show another verse</button>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="bg-emerald-900 text-white py-20">
+    <div class="max-w-2xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-3">Book a Free Trial Class</h2>
+      <p class="text-center text-emerald-200 mb-10">Fill in the form and we will contact you within 24 hours.</p>
+      <form id="contact-form" class="bg-white text-slate-800 rounded-2xl p-8 shadow-xl space-y-5" novalidate>
+        <div>
+          <label for="name" class="block font-medium mb-1">Full name</label>
+          <input id="name" type="text" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <p class="error text-red-600 text-sm mt-1 hidden" data-for="name">Please enter your name.</p>
+        </div>
+        <div>
+          <label for="email" class="block font-medium mb-1">Email</label>
+          <input id="email" type="email" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <p class="error text-red-600 text-sm mt-1 hidden" data-for="email">Please enter a valid email address.</p>
+        </div>
+        <div>
+          <label for="course" class="block font-medium mb-1">Interested course</label>
+          <select id="course" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option>Quran Recitation &amp; Tajweed</option>
+            <option>Arabic Language</option>
+            <option>Islamic Studies</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" class="block font-medium mb-1">Message (optional)</label>
+          <textarea id="message" rows="4" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-emerald-900 font-bold py-3 rounded-lg transition">Request Free Trial</button>
+        <p id="form-success" class="hidden text-center text-emerald-700 font-semibold">Thank you! Your request has been received.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-emerald-950 text-emerald-200 text-center py-6">
+    <p>&copy; <span id="year"></span> Airahonline Islamic Education. All rights reserved.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
