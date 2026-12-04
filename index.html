@@ -3,141 +3,288 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Islamic Learning | Airahonline</title>
-  <meta name="description" content="Learn the Quran, Islamic studies and Arabic online with qualified teachers." />
+  <title>Airah's Beauty | Lipsticks, Blushes & Artist Brushes</title>
+  <meta name="description" content="Airah's Beauty: saturated matte lipsticks, silk blushes, mineral eyeshadows and pro makeup brushes. Free shipping over $100." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-emerald-50 text-slate-800 antialiased">
+<body class="bg-stone-50 text-stone-900 antialiased">
 
-  <!-- Navigation -->
-  <header class="bg-emerald-900 text-white sticky top-0 z-50 shadow-lg">
-    <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="#home" class="text-xl font-bold tracking-wide">Airah<span class="text-amber-400">Online</span></a>
-      <button id="menu-toggle" class="md:hidden text-2xl focus:outline-none" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
-      <ul id="menu" class="hidden md:flex gap-6 font-medium">
-        <li><a href="#home" class="hover:text-amber-400">Home</a></li>
-        <li><a href="#courses" class="hover:text-amber-400">Courses</a></li>
-        <li><a href="#prayer" class="hover:text-amber-400">Prayer Times</a></li>
-        <li><a href="#verse" class="hover:text-amber-400">Verse of the Day</a></li>
-        <li><a href="#contact" class="hover:text-amber-400">Contact</a></li>
+  <!-- Announcement bar -->
+  <div class="bg-stone-900 text-stone-100 text-xs sm:text-sm text-center py-2 px-4">
+    Free Shipping on orders $100+ &middot; Card &amp; Cash on Delivery available
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3" aria-label="Airah's Beauty home">
+        <span class="brand-emblem" aria-hidden="true"><span>AB</span></span>
+        <span class="leading-tight">
+          <span class="block font-serif text-lg font-bold tracking-wide">Airah's Beauty</span>
+          <span class="block text-[11px] uppercase tracking-[0.25em] text-stone-500">Makeup Studio</span>
+        </span>
+      </a>
+
+      <ul id="menu" class="hidden md:flex gap-7 text-sm font-medium">
+        <li><a href="#catalog" class="hover:text-rose-700 transition">Catalog</a></li>
+        <li><a href="#catalog" data-filter="Lips & Lipsticks" class="hover:text-rose-700 transition">Lips</a></li>
+        <li><a href="#catalog" data-filter="Cheeks & Blushes" class="hover:text-rose-700 transition">Cheeks</a></li>
+        <li><a href="#account" class="hover:text-rose-700 transition">Account</a></li>
+        <li><a href="#admin" class="hover:text-rose-700 transition">Admin</a></li>
       </ul>
+
+      <div class="flex items-center gap-3">
+        <button id="menu-toggle" class="md:hidden text-2xl" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+        <button id="open-cart" class="relative bg-stone-900 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-rose-800 transition" aria-label="Open bag">
+          Bag (<span id="cart-count">0</span>)
+        </button>
+      </div>
     </nav>
-    <ul id="mobile-menu" class="hidden md:hidden flex-col gap-3 px-4 pb-4 font-medium">
-      <li><a href="#home" class="block py-2 hover:text-amber-400">Home</a></li>
-      <li><a href="#courses" class="block py-2 hover:text-amber-400">Courses</a></li>
-      <li><a href="#prayer" class="block py-2 hover:text-amber-400">Prayer Times</a></li>
-      <li><a href="#verse" class="block py-2 hover:text-amber-400">Verse of the Day</a></li>
-      <li><a href="#contact" class="block py-2 hover:text-amber-400">Contact</a></li>
+    <ul id="mobile-menu" class="hidden md:hidden flex-col gap-1 px-4 pb-4 text-sm font-medium border-t border-stone-200">
+      <li><a href="#catalog" class="block py-2">Catalog</a></li>
+      <li><a href="#catalog" data-filter="Lips & Lipsticks" class="block py-2">Lips</a></li>
+      <li><a href="#catalog" data-filter="Cheeks & Blushes" class="block py-2">Cheeks</a></li>
+      <li><a href="#account" class="block py-2">Account</a></li>
+      <li><a href="#admin" class="block py-2">Admin</a></li>
     </ul>
   </header>
 
-  <!-- Hero -->
-  <section id="home" class="hero text-white">
-    <div class="max-w-4xl mx-auto px-4 py-24 text-center">
-      <p class="uppercase tracking-widest text-amber-300 mb-4">Learn Anytime, Anywhere</p>
-      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">Online Islamic Education<br />for the Whole Family</h1>
-      <p class="text-lg md:text-xl text-emerald-100 mb-10">Live classes with qualified teachers covering Quran recitation, Tajweed, Arabic and Islamic studies.</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="#courses" class="bg-amber-400 hover:bg-amber-300 text-emerald-900 font-semibold px-8 py-3 rounded-full transition">Explore Courses</a>
-        <a href="#contact" class="border-2 border-white hover:bg-white hover:text-emerald-900 font-semibold px-8 py-3 rounded-full transition">Book a Free Trial</a>
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero relative overflow-hidden text-white">
+      <div class="max-w-7xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+        <div class="hero-copy">
+          <p class="uppercase tracking-[0.3em] text-rose-200 text-xs mb-5">Signature Makeup Collection</p>
+          <h1 class="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">Velvet lips, rosy cheeks, and effortless glam.</h1>
+          <p class="text-stone-300 text-lg mb-8 max-w-xl">Saturated matte lipsticks, buildable silk blushes, mineral eyeshadow palettes, and pro makeup brushes crafted for luminous wear.</p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#catalog" class="bg-rose-400 hover:bg-rose-300 text-stone-950 font-semibold px-8 py-3 rounded-full text-center transition">Explore Collection</a>
+            <a href="#catalog" data-filter="Cheeks & Blushes" class="border border-white/70 hover:bg-white hover:text-stone-900 font-semibold px-8 py-3 rounded-full text-center transition">Shop Blushes &amp; Cheeks</a>
+          </div>
+        </div>
+
+        <!-- 3D-style emblem card -->
+        <div class="hero-visual" aria-label="Airah's Beauty emblem">
+          <div class="emblem-3d">
+            <div class="emblem-ring"></div>
+            <div class="emblem-core">
+              <span class="font-serif text-7xl font-bold tracking-tight">AB</span>
+              <span class="text-[11px] uppercase tracking-[0.4em] mt-2 text-stone-300">Airah's Beauty</span>
+            </div>
+            <div class="emblem-shadow"></div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Courses -->
-  <section id="courses" class="max-w-6xl mx-auto px-4 py-20">
-    <h2 class="text-3xl md:text-4xl font-bold text-center text-emerald-900 mb-3">Our Courses</h2>
-    <p class="text-center text-slate-600 mb-12">Structured programs for every age and level.</p>
-    <div class="grid gap-8 md:grid-cols-3">
-      <article class="card bg-white rounded-2xl p-8 shadow-md">
-        <div class="text-4xl mb-4">&#128214;</div>
-        <h3 class="text-xl font-semibold mb-2">Quran Recitation &amp; Tajweed</h3>
-        <p class="text-slate-600">Learn correct pronunciation and rules of recitation step by step with one-to-one guidance.</p>
-      </article>
-      <article class="card bg-white rounded-2xl p-8 shadow-md">
-        <div class="text-4xl mb-4">&#127760;</div>
-        <h3 class="text-xl font-semibold mb-2">Arabic Language</h3>
-        <p class="text-slate-600">From the alphabet to understanding the Quran directly, with interactive lessons.</p>
-      </article>
-      <article class="card bg-white rounded-2xl p-8 shadow-md">
-        <div class="text-4xl mb-4">&#128161;</div>
-        <h3 class="text-xl font-semibold mb-2">Islamic Studies</h3>
-        <p class="text-slate-600">Seerah, Fiqh, Aqidah and Hadith taught in a clear and engaging way for all ages.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Prayer Times -->
-  <section id="prayer" class="bg-white py-20">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2 class="text-3xl md:text-4xl font-bold text-emerald-900 mb-3">Today's Prayer Times</h2>
-      <p class="text-slate-600 mb-10">Estimated times for the selected city (demo calculation).</p>
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
-        <label for="city" class="font-medium">City:</label>
-        <select id="city" class="border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          <option value="0">Makkah</option>
-          <option value="1">Cairo</option>
-          <option value="2">Istanbul</option>
-          <option value="3">Karachi</option>
-          <option value="4">London</option>
-        </select>
-      </div>
-      <div id="prayer-grid" class="grid grid-cols-2 md:grid-cols-5 gap-4"></div>
-    </div>
-  </section>
-
-  <!-- Verse of the Day -->
-  <section id="verse" class="py-20">
-    <div class="max-w-3xl mx-auto px-4 text-center">
-      <h2 class="text-3xl md:text-4xl font-bold text-emerald-900 mb-10">Verse of the Day</h2>
-      <blockquote class="bg-white rounded-2xl shadow-md p-10">
-        <p id="verse-arabic" class="text-3xl text-emerald-900 mb-6 leading-loose" dir="rtl"></p>
-        <p id="verse-translation" class="text-lg text-slate-700 italic mb-4"></p>
-        <cite id="verse-ref" class="text-amber-600 font-semibold not-italic"></cite>
-      </blockquote>
-      <button id="next-verse" class="mt-8 bg-emerald-700 hover:bg-emerald-600 text-white px-6 py-2 rounded-full transition">Show another verse</button>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="bg-emerald-900 text-white py-20">
-    <div class="max-w-2xl mx-auto px-4">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-3">Book a Free Trial Class</h2>
-      <p class="text-center text-emerald-200 mb-10">Fill in the form and we will contact you within 24 hours.</p>
-      <form id="contact-form" class="bg-white text-slate-800 rounded-2xl p-8 shadow-xl space-y-5" novalidate>
+    <!-- Perks -->
+    <section class="bg-white border-b border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
         <div>
-          <label for="name" class="block font-medium mb-1">Full name</label>
-          <input id="name" type="text" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <p class="error text-red-600 text-sm mt-1 hidden" data-for="name">Please enter your name.</p>
+          <p class="font-semibold">Free Shipping $100+</p>
+          <p class="text-sm text-stone-500 mt-1">Temperature-safe courier dispatch</p>
         </div>
         <div>
-          <label for="email" class="block font-medium mb-1">Email</label>
-          <input id="email" type="email" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <p class="error text-red-600 text-sm mt-1 hidden" data-for="email">Please enter a valid email address.</p>
+          <p class="font-semibold">Card &amp; Cash on Delivery</p>
+          <p class="text-sm text-stone-500 mt-1">Pay online or on courier arrival</p>
         </div>
         <div>
-          <label for="course" class="block font-medium mb-1">Interested course</label>
-          <select id="course" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            <option>Quran Recitation &amp; Tajweed</option>
-            <option>Arabic Language</option>
-            <option>Islamic Studies</option>
+          <p class="font-semibold">Dermatologist Tested</p>
+          <p class="text-sm text-stone-500 mt-1">Vegan, cruelty-free &amp; paraben-free</p>
+        </div>
+        <div>
+          <p class="font-semibold">30-Day Shade Guarantee</p>
+          <p class="text-sm text-stone-500 mt-1">Complimentary shade exchanges</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 py-20">
+      <div class="text-center mb-12">
+        <p class="uppercase tracking-[0.3em] text-rose-700 text-xs mb-3">The Makeup Edit</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold">Shop the Catalog</h2>
+        <p class="text-stone-600 mt-3">Filter by lipsticks, blushes, eyeshadows, complexion, or shade availability.</p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-4 justify-between mb-8">
+        <input id="search" type="search" placeholder="Search lipstick, blush, palette, or SKU..." aria-label="Search products"
+          class="w-full lg:w-96 border border-stone-300 rounded-full px-5 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white" />
+        <div class="flex flex-wrap gap-3">
+          <select id="category" aria-label="Category" class="border border-stone-300 rounded-full px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-rose-400">
+            <option value="all">All Collection</option>
+            <option>Lips & Lipsticks</option>
+            <option>Cheeks & Blushes</option>
+            <option>Eyes & Brows</option>
+            <option>Face & Brushes</option>
+          </select>
+          <select id="price" aria-label="Price" class="border border-stone-300 rounded-full px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-rose-400">
+            <option value="all">All Prices</option>
+            <option value="under40">Under $40</option>
+            <option value="40to60">$40 - $60</option>
+            <option value="over60">Over $60</option>
+          </select>
+          <select id="sort" aria-label="Sort" class="border border-stone-300 rounded-full px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-rose-400">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name A-Z</option>
           </select>
         </div>
-        <div>
-          <label for="message" class="block font-medium mb-1">Message (optional)</label>
-          <textarea id="message" rows="4" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
-        </div>
-        <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-emerald-900 font-bold py-3 rounded-lg transition">Request Free Trial</button>
-        <p id="form-success" class="hidden text-center text-emerald-700 font-semibold">Thank you! Your request has been received.</p>
-      </form>
-    </div>
-  </section>
+      </div>
 
-  <footer class="bg-emerald-950 text-emerald-200 text-center py-6">
-    <p>&copy; <span id="year"></span> Airahonline Islamic Education. All rights reserved.</p>
+      <p id="result-count" class="text-sm text-stone-500 mb-6"></p>
+      <div id="product-grid" class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      <p id="empty-state" class="hidden text-center text-stone-500 py-16">No products match your filters.</p>
+    </section>
+
+    <!-- Craft -->
+    <section class="bg-stone-900 text-stone-100 py-20">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-14">
+          <p class="uppercase tracking-[0.3em] text-rose-300 text-xs mb-3">Pigment Craft &amp; Artistry</p>
+          <h2 class="font-serif text-4xl font-bold">Triple-milled mineral color engineered for effortless blending.</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10">
+          <div class="border border-stone-700 rounded-2xl p-8">
+            <p class="text-rose-300 font-mono text-sm mb-3">01</p>
+            <h3 class="text-xl font-semibold mb-2">One-Swipe Pigment</h3>
+            <p class="text-stone-400">Micro-fine mineral pigments deliver true-to-pan lipsticks, blushes, and eyeshadows with zero fallout.</p>
+          </div>
+          <div class="border border-stone-700 rounded-2xl p-8">
+            <p class="text-rose-300 font-mono text-sm mb-3">02</p>
+            <h3 class="text-xl font-semibold mb-2">Velvet Long Wear</h3>
+            <p class="text-stone-400">Breathable flexible polymers resist creasing, smudging, and transfer from morning to evening.</p>
+          </div>
+          <div class="border border-stone-700 rounded-2xl p-8">
+            <p class="text-rose-300 font-mono text-sm mb-3">03</p>
+            <h3 class="text-xl font-semibold mb-2">Studio Brushes &amp; Cases</h3>
+            <p class="text-stone-400">Weighted matte-black compacts and silk taklon brushes designed for seamless studio blending.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout -->
+    <section id="checkout" class="hidden max-w-3xl mx-auto px-4 py-20">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="font-serif text-4xl font-bold">Checkout</h2>
+        <button id="back-to-shop" class="text-sm text-rose-700 hover:underline">&larr; Continue shopping</button>
+      </div>
+      <div id="checkout-summary" class="bg-white rounded-2xl border border-stone-200 p-6 mb-8"></div>
+
+      <form id="checkout-form" class="bg-white rounded-2xl border border-stone-200 p-8 space-y-5" novalidate>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="ck-name" class="block text-sm font-medium mb-1">Full name</label>
+            <input id="ck-name" type="text" class="w-full border border-stone-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <p class="error text-red-600 text-sm mt-1 hidden" data-for="ck-name">Please enter your name.</p>
+          </div>
+          <div>
+            <label for="ck-phone" class="block text-sm font-medium mb-1">Phone</label>
+            <input id="ck-phone" type="tel" class="w-full border border-stone-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <p class="error text-red-600 text-sm mt-1 hidden" data-for="ck-phone">Please enter a valid phone number.</p>
+          </div>
+        </div>
+        <div>
+          <label for="ck-email" class="block text-sm font-medium mb-1">Email</label>
+          <input id="ck-email" type="email" class="w-full border border-stone-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          <p class="error text-red-600 text-sm mt-1 hidden" data-for="ck-email">Please enter a valid email address.</p>
+        </div>
+        <div>
+          <label for="ck-address" class="block text-sm font-medium mb-1">Delivery address</label>
+          <textarea id="ck-address" rows="3" class="w-full border border-stone-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
+          <p class="error text-red-600 text-sm mt-1 hidden" data-for="ck-address">Please enter your delivery address.</p>
+        </div>
+
+        <fieldset>
+          <legend class="text-sm font-medium mb-2">Payment method</legend>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="pay-option border border-stone-300 rounded-xl p-4 cursor-pointer flex gap-3 items-start">
+              <input type="radio" name="payment" value="card" checked class="mt-1 accent-rose-700" />
+              <span><span class="block font-semibold">Card</span><span class="text-sm text-stone-500">Pay online securely</span></span>
+            </label>
+            <label class="pay-option border border-stone-300 rounded-xl p-4 cursor-pointer flex gap-3 items-start">
+              <input type="radio" name="payment" value="cod" class="mt-1 accent-rose-700" />
+              <span><span class="block font-semibold">Cash on Delivery</span><span class="text-sm text-stone-500">Pay when the courier arrives</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="card-fields" class="grid sm:grid-cols-2 gap-5">
+          <div class="sm:col-span-2">
+            <label for="ck-card" class="block text-sm font-medium mb-1">Card number</label>
+            <input id="ck-card" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" class="w-full border border-stone-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <p class="error text-red-600 text-sm mt-1 hidden" data-for="ck-card">Please enter a 16-digit card number.</p>
+          </div>
+          <div>
+            <label for="ck-exp" class="block text-sm font-medium mb-1">Expiry (MM/YY)</label>
+            <input id="ck-exp" type="text" placeholder="12/29" class="w-full border border-stone-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <p class="error text-red-600 text-sm mt-1 hidden" data-for="ck-exp">Use the format MM/YY.</p>
+          </div>
+          <div>
+            <label for="ck-cvc" class="block text-sm font-medium mb-1">CVC</label>
+            <input id="ck-cvc" type="text" inputmode="numeric" placeholder="123" class="w-full border border-stone-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <p class="error text-red-600 text-sm mt-1 hidden" data-for="ck-cvc">Enter a 3 or 4 digit CVC.</p>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-stone-900 hover:bg-rose-800 text-white font-bold py-3 rounded-full transition">Place Order</button>
+        <p class="text-xs text-stone-500 text-center">Demo store: no real payment is processed. Card data is never stored.</p>
+      </form>
+    </section>
+
+    <!-- Account -->
+    <section id="account" class="max-w-3xl mx-auto px-4 py-20">
+      <h2 class="font-serif text-4xl font-bold mb-8 text-center">Your Account</h2>
+      <div id="account-box" class="bg-white rounded-2xl border border-stone-200 p-8"></div>
+      <div id="orders-box" class="mt-8"></div>
+    </section>
+
+    <!-- Admin -->
+    <section id="admin" class="max-w-5xl mx-auto px-4 py-20">
+      <h2 class="font-serif text-4xl font-bold mb-2 text-center">Admin Dashboard</h2>
+      <p class="text-center text-stone-500 mb-8 text-sm">Demo view of orders and stock, stored in this browser.</p>
+      <div id="admin-box" class="bg-white rounded-2xl border border-stone-200 p-8"></div>
+    </section>
+  </main>
+
+  <!-- Bag drawer -->
+  <div id="cart-overlay" class="hidden fixed inset-0 bg-black/40 z-50"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col" aria-label="Shopping bag">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-stone-200">
+      <h3 class="font-serif text-2xl font-bold">Your Bag</h3>
+      <button id="close-cart" class="text-2xl leading-none" aria-label="Close bag">&times;</button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+    <div class="border-t border-stone-200 px-6 py-5 space-y-3">
+      <div class="flex justify-between font-semibold">
+        <span>Subtotal</span><span id="cart-subtotal">$0.00</span>
+      </div>
+      <p id="cart-shipping-note" class="text-xs text-stone-500"></p>
+      <button id="checkout-btn" class="w-full bg-stone-900 hover:bg-rose-800 text-white font-bold py-3 rounded-full transition disabled:opacity-40">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-stone-900 text-white px-6 py-3 rounded-full shadow-xl z-50 text-sm"></div>
+
+  <footer class="bg-stone-950 text-stone-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <span class="brand-emblem small" aria-hidden="true"><span>AB</span></span>
+        <div>
+          <p class="font-serif text-stone-100">Airah's Beauty</p>
+          <p class="text-xs">Lipsticks, blushes, eyeshadows &amp; artist brushes</p>
+        </div>
+      </div>
+      <p class="text-xs">&copy; <span id="year"></span> Airah's Beauty. Direct dispatch with Card &amp; COD checkout.</p>
+    </div>
   </footer>
 
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

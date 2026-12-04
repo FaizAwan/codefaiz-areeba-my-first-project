@@ -1,40 +1,254 @@
-/* Custom styles that go beyond Tailwind utilities */
+/* Airah's Beauty: custom styles beyond Tailwind utilities */
 
+/* ---------- Hero background ---------- */
 .hero {
-  background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
-  position: relative;
-  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(244, 114, 182, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(251, 191, 36, 0.12), transparent 40%),
+    linear-gradient(135deg, #0c0a09 0%, #1c1917 55%, #292524 100%);
 }
 
-/* Subtle geometric pattern for an Islamic-inspired feel */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle at 1px 1px, rgba(251, 191, 36, 0.15) 1px, transparent 0);
-  background-size: 28px 28px;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0);
+  background-size: 26px 26px;
   pointer-events: none;
 }
 
-.card {
+/* ---------- Brand emblem (black & white, 2D) ---------- */
+.brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0c0a09;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #0c0a09, 0 6px 14px rgba(0, 0, 0, 0.35);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.brand-emblem.small {
+  width: 36px;
+  height: 36px;
+  font-size: 0.8rem;
+}
+
+/* ---------- 3D emblem (hero) ---------- */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.emblem-3d {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+  animation: float 6s ease-in-out infinite;
+}
+
+.emblem-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 0 40px rgba(255, 255, 255, 0.15),
+    0 0 60px rgba(255, 255, 255, 0.08);
+  transform: rotateX(62deg) rotateZ(18deg);
+  animation: spin 14s linear infinite;
+}
+
+.emblem-ring::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+}
+
+.emblem-core {
+  position: absolute;
+  inset: 40px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #d6d3d1 18%, #44403c 55%, #0c0a09 100%);
+  border: 3px solid #ffffff;
+  color: #0c0a09;
+  box-shadow:
+    inset -18px -20px 40px rgba(0, 0, 0, 0.55),
+    inset 10px 12px 26px rgba(255, 255, 255, 0.25),
+    0 30px 60px rgba(0, 0, 0, 0.5);
+  transform: translateZ(40px);
+}
+
+.emblem-core span:first-child {
+  color: #ffffff;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.emblem-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  width: 220px;
+  height: 36px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.7), transparent 70%);
+  filter: blur(6px);
+}
+
+@keyframes spin {
+  from { transform: rotateX(62deg) rotateZ(18deg); }
+  to   { transform: rotateX(62deg) rotateZ(378deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotateY(-8deg); }
+  50%      { transform: translateY(-14px) rotateY(8deg); }
+}
+
+/* ---------- Product cards ---------- */
+.product-card {
+  background: #ffffff;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid #e7e5e4;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
 }
 
-.card:hover {
+.product-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(6, 78, 59, 0.18);
+  box-shadow: 0 22px 40px rgba(28, 25, 23, 0.14);
 }
 
-/* Smooth scrolling for in-page anchor links */
+.product-visual {
+  position: relative;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #fafaf9, #e7e5e4);
+}
+
+/* Swatch shows the product's shade through a CSS variable */
+.swatch {
+  width: 86px;
+  height: 150px;
+  border-radius: 999px 999px 18px 18px / 80px 80px 18px 18px;
+  background: var(--shade, #be123c);
+  box-shadow:
+    inset -10px 0 18px rgba(0, 0, 0, 0.25),
+    inset 8px 0 14px rgba(255, 255, 255, 0.3),
+    0 14px 24px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+
+.swatch::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 14px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(90deg, #292524, #57534e, #292524);
+}
+
+.swatch.round {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+
+.swatch.round::after {
+  display: none;
+}
+
+.swatch.palette {
+  width: 170px;
+  height: 120px;
+  border-radius: 14px;
+  background: conic-gradient(var(--shade) 0 25%, #fbcfe8 25% 50%, #d6d3d1 50% 75%, #78716c 75%);
+}
+
+.swatch.brush {
+  width: 40px;
+  height: 180px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #1c1917, #57534e 50%, #1c1917);
+}
+
+.swatch.brush::after {
+  top: auto;
+  bottom: -6px;
+  width: 52px;
+  height: 22px;
+  border-radius: 10px;
+}
+
+.swatch-group {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #0c0a09;
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* ---------- Payment options ---------- */
+.pay-option:has(input:checked) {
+  border-color: #9f1239;
+  background: #fff1f2;
+}
+
+/* ---------- Toast animation ---------- */
+#toast {
+  animation: toast-in 0.25s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- Form validation ---------- */
+input.invalid,
+textarea.invalid {
+  border-color: #dc2626;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-.error {
-  font-size: 0.875rem;
-}
-
-input.invalid,
-textarea.invalid {
-  border-color: #dc2626;
+@media (prefers-reduced-motion: reduce) {
+  .emblem-3d,
+  .emblem-ring {
+    animation: none;
+  }
 }
