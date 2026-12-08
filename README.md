@@ -2,4 +2,4 @@
 
 Built by **areeba** with CodeFaiz Studio.
 
-Live website: https://codefaiz.smartestdeveloper.tech/areeba/my-first-project/
+Live website: https://smartestdeveloper.tech/areeba/my-first-project/
